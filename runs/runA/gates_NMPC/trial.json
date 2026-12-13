@@ -1,0 +1,75 @@
+{
+  "scene": "gates",
+  "method": "NMPC",
+  "finished": true,
+  "events": [
+    [
+      -1,
+      "start gates NMPC"
+    ],
+    [
+      9.644,
+      "ack 211 result 0"
+    ],
+    [
+      9.644,
+      "home [ 0.04195834 -0.04654535 -0.00800188]"
+    ],
+    [
+      11.66,
+      "command 176"
+    ],
+    [
+      11.66,
+      "ack 176 result 0"
+    ],
+    [
+      12.68,
+      "command 400"
+    ],
+    [
+      12.68,
+      "ack 400 result 0"
+    ],
+    [
+      12.7,
+      "armed + offboard"
+    ],
+    [
+      20.712,
+      "attitude control"
+    ],
+    [
+      25.728,
+      "track 250 est_err 0.02"
+    ],
+    [
+      30.728,
+      "track 500 est_err 0.022"
+    ],
+    [
+      35.744,
+      "track 751 est_err 0.027"
+    ],
+    [
+      40.744,
+      "track 1001 est_err 0.012"
+    ],
+    [
+      41.424,
+      "command 21"
+    ],
+    [
+      41.424,
+      "landing requested"
+    ],
+    [
+      41.424,
+      "ack 21 result 0"
+    ],
+    [
+      49.22,
+      "landed and disarmed"
+    ]
+  ]
+}

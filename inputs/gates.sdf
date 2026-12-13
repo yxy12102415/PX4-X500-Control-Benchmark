@@ -1,0 +1,91 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="crazysim_default">
+    <physics type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+    <plugin name='gz::sim::systems::Physics' filename='libgz-sim-physics-system.so'/>
+    <plugin name='gz::sim::systems::UserCommands' filename='libgz-sim-user-commands-system.so'/>
+    <plugin name='gz::sim::systems::SceneBroadcaster' filename='libgz-sim-scene-broadcaster-system.so'/>
+    <plugin name='gz::sim::systems::Contact' filename='libgz-sim-contact-system.so'/>
+    <plugin name='gz::sim::systems::Imu' filename='libgz-sim-imu-system.so'/>
+    <plugin name='gz::sim::systems::AirPressure' filename='libgz-sim-air-pressure-system.so'/>
+    <plugin name='gz::sim::systems::Sensors' filename='libgz-sim-sensors-system.so'>
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <gravity>0 0 -9.80665</gravity>
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type='adiabatic'/>
+    <scene>
+      <grid>false</grid>
+      <ambient>0.4 0.4 0.4 1</ambient>
+      <background>0.7 0.7 0.7 1</background>
+      <shadows>true</shadows>
+    </scene>
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+            <specular>0.8 0.8 0.8 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+  <model name="panel_0"><static>true</static><pose>-0.45000000 -0.67250000 0.69000000 0 0 0.0</pose>
+<link name="body"><collision name="solid"><geometry><box><size>0.05000000 1.25500000 1.38000000</size></box></geometry></collision>
+<visual name="mark"><geometry><box><size>0.05000000 1.25500000 1.38000000</size></box></geometry><material><ambient>0.04 0.5 0.9 1</ambient><diffuse>0.04 0.5 0.9 1</diffuse></material></visual></link></model>
+<model name="panel_1"><static>true</static><pose>-0.45000000 0.99250000 0.69000000 0 0 0.0</pose>
+<link name="body"><collision name="solid"><geometry><box><size>0.05000000 0.61500000 1.38000000</size></box></geometry></collision>
+<visual name="mark"><geometry><box><size>0.05000000 0.61500000 1.38000000</size></box></geometry><material><ambient>0.04 0.5 0.9 1</ambient><diffuse>0.04 0.5 0.9 1</diffuse></material></visual></link></model>
+<model name="panel_2"><static>true</static><pose>-0.45000000 0.32000000 0.34000000 0 0 0.0</pose>
+<link name="body"><collision name="solid"><geometry><box><size>0.05000000 0.73000000 0.68000000</size></box></geometry></collision>
+<visual name="mark"><geometry><box><size>0.05000000 0.73000000 0.68000000</size></box></geometry><material><ambient>0.04 0.5 0.9 1</ambient><diffuse>0.04 0.5 0.9 1</diffuse></material></visual></link></model>
+<model name="panel_3"><static>true</static><pose>-0.45000000 0.32000000 1.34000000 0 0 0.0</pose>
+<link name="body"><collision name="solid"><geometry><box><size>0.05000000 0.73000000 0.08000000</size></box></geometry></collision>
+<visual name="mark"><geometry><box><size>0.05000000 0.73000000 0.08000000</size></box></geometry><material><ambient>0.04 0.5 0.9 1</ambient><diffuse>0.04 0.5 0.9 1</diffuse></material></visual></link></model>
+<model name="panel_4"><static>true</static><pose>0.45000000 -0.99250000 0.69000000 0 0 0.0</pose>
+<link name="body"><collision name="solid"><geometry><box><size>0.05000000 0.61500000 1.38000000</size></box></geometry></collision>
+<visual name="mark"><geometry><box><size>0.05000000 0.61500000 1.38000000</size></box></geometry><material><ambient>1.0 0.33 0.04 1</ambient><diffuse>1.0 0.33 0.04 1</diffuse></material></visual></link></model>
+<model name="panel_5"><static>true</static><pose>0.45000000 0.67250000 0.69000000 0 0 0.0</pose>
+<link name="body"><collision name="solid"><geometry><box><size>0.05000000 1.25500000 1.38000000</size></box></geometry></collision>
+<visual name="mark"><geometry><box><size>0.05000000 1.25500000 1.38000000</size></box></geometry><material><ambient>1.0 0.33 0.04 1</ambient><diffuse>1.0 0.33 0.04 1</diffuse></material></visual></link></model>
+<model name="panel_6"><static>true</static><pose>0.45000000 -0.32000000 0.03750000 0 0 0.0</pose>
+<link name="body"><collision name="solid"><geometry><box><size>0.05000000 0.73000000 0.07500000</size></box></geometry></collision>
+<visual name="mark"><geometry><box><size>0.05000000 0.73000000 0.07500000</size></box></geometry><material><ambient>1.0 0.33 0.04 1</ambient><diffuse>1.0 0.33 0.04 1</diffuse></material></visual></link></model>
+<model name="panel_7"><static>true</static><pose>0.45000000 -0.32000000 1.03750000 0 0 0.0</pose>
+<link name="body"><collision name="solid"><geometry><box><size>0.05000000 0.73000000 0.68500000</size></box></geometry></collision>
+<visual name="mark"><geometry><box><size>0.05000000 0.73000000 0.68500000</size></box></geometry><material><ambient>1.0 0.33 0.04 1</ambient><diffuse>1.0 0.33 0.04 1</diffuse></material></visual></link></model>
+</world>
+</sdf>

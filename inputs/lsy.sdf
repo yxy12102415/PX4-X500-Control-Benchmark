@@ -1,0 +1,139 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="crazysim_default">
+    <physics type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+    <plugin name='gz::sim::systems::Physics' filename='libgz-sim-physics-system.so'/>
+    <plugin name='gz::sim::systems::UserCommands' filename='libgz-sim-user-commands-system.so'/>
+    <plugin name='gz::sim::systems::SceneBroadcaster' filename='libgz-sim-scene-broadcaster-system.so'/>
+    <plugin name='gz::sim::systems::Contact' filename='libgz-sim-contact-system.so'/>
+    <plugin name='gz::sim::systems::Imu' filename='libgz-sim-imu-system.so'/>
+    <plugin name='gz::sim::systems::AirPressure' filename='libgz-sim-air-pressure-system.so'/>
+    <plugin name='gz::sim::systems::Sensors' filename='libgz-sim-sensors-system.so'>
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <gravity>0 0 -9.80665</gravity>
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type='adiabatic'/>
+    <scene>
+      <grid>false</grid>
+      <ambient>0.4 0.4 0.4 1</ambient>
+      <background>0.7 0.7 0.7 1</background>
+      <shadows>true</shadows>
+    </scene>
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+            <specular>0.8 0.8 0.8 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+  <model name="gate_1_part_0"><static>true</static><pose>0.50000000 0.25000000 0.98000000 0 0 -0.78</pose>
+<link name="body"><collision name="solid"><geometry><box><size>0.02000000 0.72000000 0.16000000</size></box></geometry></collision>
+<visual name="mark"><geometry><box><size>0.02000000 0.72000000 0.16000000</size></box></geometry><material><ambient>0.04 0.5 0.9 1</ambient><diffuse>0.04 0.5 0.9 1</diffuse></material></visual></link></model>
+<model name="gate_1_part_1"><static>true</static><pose>0.50000000 0.25000000 0.42000000 0 0 -0.78</pose>
+<link name="body"><collision name="solid"><geometry><box><size>0.02000000 0.72000000 0.16000000</size></box></geometry></collision>
+<visual name="mark"><geometry><box><size>0.02000000 0.72000000 0.16000000</size></box></geometry><material><ambient>0.04 0.5 0.9 1</ambient><diffuse>0.04 0.5 0.9 1</diffuse></material></visual></link></model>
+<model name="gate_1_part_2"><static>true</static><pose>0.30308176 0.05094421 0.70000000 0 0 -0.78</pose>
+<link name="body"><collision name="solid"><geometry><box><size>0.02000000 0.16000000 0.72000000</size></box></geometry></collision>
+<visual name="mark"><geometry><box><size>0.02000000 0.16000000 0.72000000</size></box></geometry><material><ambient>0.04 0.5 0.9 1</ambient><diffuse>0.04 0.5 0.9 1</diffuse></material></visual></link></model>
+<model name="gate_1_part_3"><static>true</static><pose>0.69691824 0.44905579 0.70000000 0 0 -0.78</pose>
+<link name="body"><collision name="solid"><geometry><box><size>0.02000000 0.16000000 0.72000000</size></box></geometry></collision>
+<visual name="mark"><geometry><box><size>0.02000000 0.16000000 0.72000000</size></box></geometry><material><ambient>0.04 0.5 0.9 1</ambient><diffuse>0.04 0.5 0.9 1</diffuse></material></visual></link></model>
+<model name="stand_1"><static>true</static><pose>0.50000000 0.25000000 0.17000000 0 0 -0.78</pose>
+<link name="body"><collision name="solid"><geometry><box><size>0.10000000 0.10000000 0.34000000</size></box></geometry></collision>
+<visual name="mark"><geometry><box><size>0.10000000 0.10000000 0.34000000</size></box></geometry><material><ambient>0.28 0.32 0.39 1</ambient><diffuse>0.28 0.32 0.39 1</diffuse></material></visual></link></model>
+<model name="gate_2_part_0"><static>true</static><pose>1.05000000 0.75000000 1.48000000 0 0 2.35</pose>
+<link name="body"><collision name="solid"><geometry><box><size>0.02000000 0.72000000 0.16000000</size></box></geometry></collision>
+<visual name="mark"><geometry><box><size>0.02000000 0.72000000 0.16000000</size></box></geometry><material><ambient>1.0 0.33 0.04 1</ambient><diffuse>1.0 0.33 0.04 1</diffuse></material></visual></link></model>
+<model name="gate_2_part_1"><static>true</static><pose>1.05000000 0.75000000 0.92000000 0 0 2.35</pose>
+<link name="body"><collision name="solid"><geometry><box><size>0.02000000 0.72000000 0.16000000</size></box></geometry></collision>
+<visual name="mark"><geometry><box><size>0.02000000 0.72000000 0.16000000</size></box></geometry><material><ambient>1.0 0.33 0.04 1</ambient><diffuse>1.0 0.33 0.04 1</diffuse></material></visual></link></model>
+<model name="gate_2_part_2"><static>true</static><pose>1.24921254 0.94675966 1.20000000 0 0 2.35</pose>
+<link name="body"><collision name="solid"><geometry><box><size>0.02000000 0.16000000 0.72000000</size></box></geometry></collision>
+<visual name="mark"><geometry><box><size>0.02000000 0.16000000 0.72000000</size></box></geometry><material><ambient>1.0 0.33 0.04 1</ambient><diffuse>1.0 0.33 0.04 1</diffuse></material></visual></link></model>
+<model name="gate_2_part_3"><static>true</static><pose>0.85078746 0.55324034 1.20000000 0 0 2.35</pose>
+<link name="body"><collision name="solid"><geometry><box><size>0.02000000 0.16000000 0.72000000</size></box></geometry></collision>
+<visual name="mark"><geometry><box><size>0.02000000 0.16000000 0.72000000</size></box></geometry><material><ambient>1.0 0.33 0.04 1</ambient><diffuse>1.0 0.33 0.04 1</diffuse></material></visual></link></model>
+<model name="stand_2"><static>true</static><pose>1.05000000 0.75000000 0.42000000 0 0 2.35</pose>
+<link name="body"><collision name="solid"><geometry><box><size>0.10000000 0.10000000 0.84000000</size></box></geometry></collision>
+<visual name="mark"><geometry><box><size>0.10000000 0.10000000 0.84000000</size></box></geometry><material><ambient>0.28 0.32 0.39 1</ambient><diffuse>0.28 0.32 0.39 1</diffuse></material></visual></link></model>
+<model name="gate_3_part_0"><static>true</static><pose>-1.00000000 -0.25000000 0.98000000 0 0 3.14</pose>
+<link name="body"><collision name="solid"><geometry><box><size>0.02000000 0.72000000 0.16000000</size></box></geometry></collision>
+<visual name="mark"><geometry><box><size>0.02000000 0.72000000 0.16000000</size></box></geometry><material><ambient>0.03 0.67 0.39 1</ambient><diffuse>0.03 0.67 0.39 1</diffuse></material></visual></link></model>
+<model name="gate_3_part_1"><static>true</static><pose>-1.00000000 -0.25000000 0.42000000 0 0 3.14</pose>
+<link name="body"><collision name="solid"><geometry><box><size>0.02000000 0.72000000 0.16000000</size></box></geometry></collision>
+<visual name="mark"><geometry><box><size>0.02000000 0.72000000 0.16000000</size></box></geometry><material><ambient>0.03 0.67 0.39 1</ambient><diffuse>0.03 0.67 0.39 1</diffuse></material></visual></link></model>
+<model name="gate_3_part_2"><static>true</static><pose>-0.99955406 0.02999964 0.70000000 0 0 3.14</pose>
+<link name="body"><collision name="solid"><geometry><box><size>0.02000000 0.16000000 0.72000000</size></box></geometry></collision>
+<visual name="mark"><geometry><box><size>0.02000000 0.16000000 0.72000000</size></box></geometry><material><ambient>0.03 0.67 0.39 1</ambient><diffuse>0.03 0.67 0.39 1</diffuse></material></visual></link></model>
+<model name="gate_3_part_3"><static>true</static><pose>-1.00044594 -0.52999964 0.70000000 0 0 3.14</pose>
+<link name="body"><collision name="solid"><geometry><box><size>0.02000000 0.16000000 0.72000000</size></box></geometry></collision>
+<visual name="mark"><geometry><box><size>0.02000000 0.16000000 0.72000000</size></box></geometry><material><ambient>0.03 0.67 0.39 1</ambient><diffuse>0.03 0.67 0.39 1</diffuse></material></visual></link></model>
+<model name="stand_3"><static>true</static><pose>-1.00000000 -0.25000000 0.17000000 0 0 3.14</pose>
+<link name="body"><collision name="solid"><geometry><box><size>0.10000000 0.10000000 0.34000000</size></box></geometry></collision>
+<visual name="mark"><geometry><box><size>0.10000000 0.10000000 0.34000000</size></box></geometry><material><ambient>0.28 0.32 0.39 1</ambient><diffuse>0.28 0.32 0.39 1</diffuse></material></visual></link></model>
+<model name="gate_4_part_0"><static>true</static><pose>0.00000000 -0.75000000 1.48000000 0 0 0.0</pose>
+<link name="body"><collision name="solid"><geometry><box><size>0.02000000 0.72000000 0.16000000</size></box></geometry></collision>
+<visual name="mark"><geometry><box><size>0.02000000 0.72000000 0.16000000</size></box></geometry><material><ambient>0.58 0.2 0.85 1</ambient><diffuse>0.58 0.2 0.85 1</diffuse></material></visual></link></model>
+<model name="gate_4_part_1"><static>true</static><pose>0.00000000 -0.75000000 0.92000000 0 0 0.0</pose>
+<link name="body"><collision name="solid"><geometry><box><size>0.02000000 0.72000000 0.16000000</size></box></geometry></collision>
+<visual name="mark"><geometry><box><size>0.02000000 0.72000000 0.16000000</size></box></geometry><material><ambient>0.58 0.2 0.85 1</ambient><diffuse>0.58 0.2 0.85 1</diffuse></material></visual></link></model>
+<model name="gate_4_part_2"><static>true</static><pose>0.00000000 -1.03000000 1.20000000 0 0 0.0</pose>
+<link name="body"><collision name="solid"><geometry><box><size>0.02000000 0.16000000 0.72000000</size></box></geometry></collision>
+<visual name="mark"><geometry><box><size>0.02000000 0.16000000 0.72000000</size></box></geometry><material><ambient>0.58 0.2 0.85 1</ambient><diffuse>0.58 0.2 0.85 1</diffuse></material></visual></link></model>
+<model name="gate_4_part_3"><static>true</static><pose>0.00000000 -0.47000000 1.20000000 0 0 0.0</pose>
+<link name="body"><collision name="solid"><geometry><box><size>0.02000000 0.16000000 0.72000000</size></box></geometry></collision>
+<visual name="mark"><geometry><box><size>0.02000000 0.16000000 0.72000000</size></box></geometry><material><ambient>0.58 0.2 0.85 1</ambient><diffuse>0.58 0.2 0.85 1</diffuse></material></visual></link></model>
+<model name="stand_4"><static>true</static><pose>0.00000000 -0.75000000 0.42000000 0 0 0.0</pose>
+<link name="body"><collision name="solid"><geometry><box><size>0.10000000 0.10000000 0.84000000</size></box></geometry></collision>
+<visual name="mark"><geometry><box><size>0.10000000 0.10000000 0.84000000</size></box></geometry><material><ambient>0.28 0.32 0.39 1</ambient><diffuse>0.28 0.32 0.39 1</diffuse></material></visual></link></model>
+<model name="post_1"><static>true</static><pose>0.00000000 0.75000000 0.77500000 0 0 0.0</pose>
+<link name="body"><collision name="solid"><geometry><cylinder><radius>0.015</radius><length>1.55</length></cylinder></geometry></collision>
+<visual name="mark"><geometry><cylinder><radius>0.015</radius><length>1.55</length></cylinder></geometry><material><ambient>0.82 0.05 0.09 1</ambient><diffuse>0.82 0.05 0.09 1</diffuse></material></visual></link></model>
+<model name="post_2"><static>true</static><pose>1.00000000 0.25000000 0.77500000 0 0 0.0</pose>
+<link name="body"><collision name="solid"><geometry><cylinder><radius>0.015</radius><length>1.55</length></cylinder></geometry></collision>
+<visual name="mark"><geometry><cylinder><radius>0.015</radius><length>1.55</length></cylinder></geometry><material><ambient>0.82 0.05 0.09 1</ambient><diffuse>0.82 0.05 0.09 1</diffuse></material></visual></link></model>
+<model name="post_3"><static>true</static><pose>-1.50000000 -0.25000000 0.77500000 0 0 0.0</pose>
+<link name="body"><collision name="solid"><geometry><cylinder><radius>0.015</radius><length>1.55</length></cylinder></geometry></collision>
+<visual name="mark"><geometry><cylinder><radius>0.015</radius><length>1.55</length></cylinder></geometry><material><ambient>0.82 0.05 0.09 1</ambient><diffuse>0.82 0.05 0.09 1</diffuse></material></visual></link></model>
+<model name="post_4"><static>true</static><pose>-0.50000000 -0.75000000 0.77500000 0 0 0.0</pose>
+<link name="body"><collision name="solid"><geometry><cylinder><radius>0.015</radius><length>1.55</length></cylinder></geometry></collision>
+<visual name="mark"><geometry><cylinder><radius>0.015</radius><length>1.55</length></cylinder></geometry><material><ambient>0.82 0.05 0.09 1</ambient><diffuse>0.82 0.05 0.09 1</diffuse></material></visual></link></model>
+</world>
+</sdf>

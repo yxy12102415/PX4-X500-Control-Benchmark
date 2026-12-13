@@ -1,0 +1,18 @@
+-1 start gates GP-NMPC
+9.524 home [ 0.02203144 -0.01048356 -0.02518748]
+9.524 ack 211 result 0
+11.544 command 176
+11.544 ack 176 result 0
+12.564 command 400
+12.564 ack 400 result 0
+12.584 armed + offboard
+20.604 attitude control
+25.604 track 249 est_err 0.024
+30.808 track 509 est_err 0.027
+35.88 track 763 est_err 0.032
+40.896 track 1014 est_err 0.013
+41.316 command 21
+41.316 landing requested
+41.316 ack 21 result 0
+48.96 command 21
+48.96 landed and disarmed

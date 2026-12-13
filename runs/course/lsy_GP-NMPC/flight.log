@@ -1,0 +1,23 @@
+-1 start lsy GP-NMPC
+9.612 ack 211 result 0
+9.612 home [-0.01264645 -0.00247924  0.00218816]
+11.624 command 176
+11.624 ack 176 result 0
+12.644 command 400
+12.644 ack 400 result 0
+12.664 armed + offboard
+20.664 attitude control
+25.68 track 250 est_err 0.038
+30.888 track 510 est_err 0.038
+35.96 track 764 est_err 0.018
+41.072 track 1019 est_err 0.065
+46.12 track 1272 est_err 0.085
+51.136 track 1523 est_err 0.025
+56.184 track 1775 est_err 0.039
+61.2 track 2026 est_err 0.01
+66.2 track 2276 est_err 0.077
+67.0 command 21
+67.0 landing requested
+67.0 ack 21 result 0
+79.236 command 21
+79.236 landed and disarmed

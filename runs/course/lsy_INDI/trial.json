@@ -1,0 +1,99 @@
+{
+  "scene": "lsy",
+  "method": "INDI",
+  "finished": true,
+  "events": [
+    [
+      -1,
+      "start lsy INDI"
+    ],
+    [
+      9.64,
+      "home [0.00029788 0.00768386 0.06215213]"
+    ],
+    [
+      9.64,
+      "ack 211 result 0"
+    ],
+    [
+      11.66,
+      "command 176"
+    ],
+    [
+      11.66,
+      "ack 176 result 0"
+    ],
+    [
+      12.68,
+      "command 400"
+    ],
+    [
+      12.68,
+      "ack 400 result 0"
+    ],
+    [
+      12.7,
+      "armed + offboard"
+    ],
+    [
+      20.72,
+      "attitude control"
+    ],
+    [
+      25.72,
+      "track 249 est_err 0.085"
+    ],
+    [
+      30.928,
+      "track 509 est_err 0.04"
+    ],
+    [
+      36.02,
+      "track 764 est_err 0.036"
+    ],
+    [
+      41.068,
+      "track 1016 est_err 0.06"
+    ],
+    [
+      46.084,
+      "track 1267 est_err 0.058"
+    ],
+    [
+      51.1,
+      "track 1518 est_err 0.037"
+    ],
+    [
+      56.1,
+      "track 1768 est_err 0.064"
+    ],
+    [
+      61.1,
+      "track 2018 est_err 0.022"
+    ],
+    [
+      66.116,
+      "track 2269 est_err 0.268"
+    ],
+    [
+      67.056,
+      "command 21"
+    ],
+    [
+      67.056,
+      "landing requested"
+    ],
+    [
+      67.056,
+      "ack 21 result 0"
+    ],
+    [
+      79.316,
+      "command 21"
+    ],
+    [
+      79.316,
+      "landed and disarmed"
+    ]
+  ]
+}

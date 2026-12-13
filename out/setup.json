@@ -1,0 +1,32 @@
+{
+  "lsy": {
+    "ticks": 2316,
+    "seconds": 46.300000000000004,
+    "peak_speed": 3.284732994434418,
+    "peak_acceleration": 3.1201955636019174,
+    "min_gap_m": 0.8567681322168261,
+    "gates": "1-2-3-4-2"
+  },
+  "gates": {
+    "ticks": 1035,
+    "seconds": 20.68,
+    "peak_speed": 1.4409980212523357,
+    "peak_acceleration": 0.9802833637772844,
+    "min_gap_m": 1.3842032937874296,
+    "gates": "1-2"
+  },
+  "gp_validation_mps2": [
+    {
+      "prior_rmse": 0.5449186926562597,
+      "corrected_rmse": 0.04163454285796802
+    },
+    {
+      "prior_rmse": 0.5102968397004823,
+      "corrected_rmse": 0.041018490127148664
+    },
+    {
+      "prior_rmse": 0.3335111484038284,
+      "corrected_rmse": 0.039422119400860295
+    }
+  ]
+}

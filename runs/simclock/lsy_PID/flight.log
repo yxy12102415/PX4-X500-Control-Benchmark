@@ -1,0 +1,22 @@
+-1 start lsy PID clock=1
+4.692 ack 211 result 0
+7.004 home [0.015161   0.00932891 0.0351119 ]
+9.024 command 176
+9.024 ack 176 result 0
+10.044 command 400
+10.044 ack 400 result 0
+10.064 armed + offboard
+18.084 attitude control
+23.084 track 249 est_err 0.087
+28.084 track 499 est_err 0.047
+33.084 track 749 est_err 0.037
+38.1 track 1000 est_err 0.058
+43.148 track 1252 est_err 0.039
+48.164 track 1503 est_err 0.043
+53.18 track 1754 est_err 0.086
+58.18 track 2004 est_err 0.041
+63.18 track 2254 est_err 0.151
+64.42 command 21
+64.42 landing requested
+64.42 ack 21 result 0
+76.692 landed and disarmed

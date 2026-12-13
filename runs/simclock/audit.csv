@@ -1,0 +1,9 @@
+group,scene,controller,verified,mode_ok,request_ok,health_ok,active_motors,disarmed,motor_min,motor_max,flags_samples,sync_resets,dropouts,sha256
+simclock,gates,GP-NMPC,True,True,True,True,True,True,0.67424196,0.7856614,39,0,0,3a548d29bb39552687ed93ec647cc5243435e1ad379ac157b2d4385e87047674
+simclock,gates,INDI,True,True,True,True,True,True,0.69096607,0.765431,40,0,0,ac78ed87dd263814a73bedb16d7b3394f46f80216d58354c39e3e7cd576bb314
+simclock,gates,NMPC,True,True,True,True,True,True,0.6784763,0.7645544,39,0,0,ec7f5d97a4538eebe402e1446b8b834ae8f95e493e4304ecb86770d02efd5d1c
+simclock,gates,PID,True,True,True,True,True,True,0.69079477,0.7556992,39,0,0,c7c255729f18738a5becfa4fe17efcbc0a076c5e8b3e14f85d7c02cd3962c7c9
+simclock,lsy,GP-NMPC,True,True,True,True,True,True,0.63394755,0.8089345,90,0,0,4793d8ff8081d18e67286d59770fbd950dd63de3456d2d7e5dc1b62dbf627c16
+simclock,lsy,INDI,True,True,True,True,True,True,0.69485104,0.77561474,90,0,0,c0026c7cc18da7f697cf3b5ed5b14ad3c49e7d18dc29f2c9b8c6c4fd0914dae5
+simclock,lsy,NMPC,True,True,True,True,True,True,0.64271027,0.8121865,90,0,0,5cfa60da324bad83532769789f3ce539491887b14ebee4e54e5af490d64c7e07
+simclock,lsy,PID,True,True,True,True,True,True,0.69563246,0.7759321,90,0,0,3d3144f02d3786ce57bd828bc9ae1e907e445c185744c6e9d5ad72c1ebc9375c

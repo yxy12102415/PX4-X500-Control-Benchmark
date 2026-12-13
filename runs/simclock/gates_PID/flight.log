@@ -1,0 +1,17 @@
+-1 start gates PID clock=1
+4.704 ack 211 result 0
+7.008 home [ 0.02709297 -0.02062288 -0.02733451]
+9.028 command 176
+9.028 ack 176 result 0
+10.048 command 400
+10.048 ack 400 result 0
+10.068 armed + offboard
+18.068 attitude control
+23.1 track 251 est_err 0.069
+28.132 track 502 est_err 0.02
+33.132 track 752 est_err 0.051
+38.132 track 1002 est_err 0.016
+38.792 command 21
+38.792 landing requested
+38.792 ack 21 result 0
+46.484 landed and disarmed

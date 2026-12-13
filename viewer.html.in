@@ -1,0 +1,98 @@
+<!doctype html><html lang="zh"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PX4 X500 · 3D 飞行对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#13273d;font:15px/1.5 system-ui,sans-serif}main{max-width:1230px;margin:auto;padding:24px}header,nav,.strip,.controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{justify-content:space-between}
+h1{font-size:27px;letter-spacing:-.5px;margin:0}small,label,footer{color:#52687c}label{font-size:13px}select,button{background:white;border:1px solid #ced8df;border-radius:6px;color:inherit;padding:8px;font:inherit}select{display:block;min-width:110px;color:#13273d}button{cursor:pointer}nav{margin:20px 0}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(390px,1fr);gap:16px}article{background:white;padding:16px;border:1px solid #dde4e8;border-radius:12px;min-width:0}.strip{justify-content:space-between}canvas{display:block;width:100%;height:210px}#flight{height:420px;touch-action:none;cursor:grab}#error{cursor:crosshair}table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:9px 2px;border-bottom:1px solid #edf0f2}td:first-child,th:first-child{text-align:left}th{font-weight:500;color:#52687c}tr.sel{background:#edf4fc}tbody tr{cursor:pointer}#play{background:#183b5c;color:white;min-width:70px}input{flex:1;accent-color:#174c72}footer{font-size:13px;margin-top:14px}#time{min-width:62px;font-variant-numeric:tabular-nums}b{font-weight:650}@media(max-width:890px){.layout{grid-template-columns:1fr}#flight{height:330px}main{padding:12px}article{padding:10px}nav{gap:9px}}
+</style>
+<main><header><h1>PX4 X500 · 三维飞行对照</h1><small>Gazebo Harmonic　/　ROS 2 Jazzy　/　离线回放</small></header>
+<nav>
+<label>地图<select id="scene"><option value="lsy">LSY · 五次穿门</option><option value="gates">高低双门</option></select></label>
+<label>重复试验<select id="seed"></select></label>
+<label>跟踪控制<select id="mode"><option>PID</option><option>NMPC</option><option>INDI</option><option>GP-NMPC</option></select></label>
+</nav><div class="layout"><article><div class="strip"><b id="legend"></b><small>拖动旋转　<button id="topview">俯视</button> <button id="reset">复位</button></small></div>
+<canvas id="flight"></canvas>
+<div class="controls"><button id="play">播放</button><input type="range" id="slider" min="0" value="0" aria-label="时间"><span id="time"></span><button id="speed">2×</button></div></article>
+<article><div class="strip"><b>三维位置误差 · cm</b><small>点击曲线定位</small></div><canvas id="error"></canvas>
+<table><thead><tr><th>控制器</th><th>P95</th><th>最小净空</th><th>终点误差</th><th>判定</th></tr></thead><tbody id="rows"></tbody></table>
+<small>点击表格切换轨迹。净空按模型原点到障碍表面计算，单位为厘米。</small></article></div>
+<article style="margin-top:16px"><div class="strip"><b>两张地图的跟踪结果 · 平均 P95 误差（cm）</b><small id="scope"></small></div><table><thead><tr><th>控制器</th><th>双门</th><th>LSY</th><th>总平均</th><th>通过</th></tr></thead><tbody id="compare"></tbody></table></article>
+<footer>灰色虚线为 Minimum Snap 参考，彩色线为 Gazebo 真值。仅回放外部控制段，按仿真时间对齐至 10 Hz。表格使用原始真值采样计算，净空不含桨叶半径。<br>PX4 1.16.2 · 统一姿态和总推力接口 · <a href="results.csv">逐次记录</a> · <a href="summary.csv">分组汇总</a></footer></main>
+<script>
+const data=__PAYLOAD__;
+const $=id=>document.getElementById(id),val=id=>$(id).value;
+const colors={PID:'#be4e23',NMPC:'#9b63bc',INDI:'#007867','GP-NMPC':'#2468cf'},modes=Object.keys(colors);
+for(let i=1;i<=data.count;i++)$('seed').add(new Option('第 '+i+' 轮 · '+(data.runs['lsy_'+i+'_PID'].clock==='sim'?'仿真时钟':'代理同步'),i));
+let ref,runs,theta=-.56,tilt=.65,playing=false,rate=2,tick=0,last=0;
+function surface(id){
+ const el=$(id),dpr=window.devicePixelRatio||1,w=el.clientWidth,h=el.clientHeight;
+ el.width=w*dpr;el.height=h*dpr;const c=el.getContext('2d');c.scale(dpr,dpr);c.lineJoin='round';
+ function line(pts,color,width=1,dash=[]){c.beginPath();c.setLineDash(dash);for(const p of pts)c.lineTo(...p);c.strokeStyle=color;c.lineWidth=width;c.stroke();c.setLineDash([])}
+ return {c,w,h,line}
+}
+function draw(){
+ const i=Math.round(tick),tag=val('mode'),r=runs[tag],col=colors[tag];
+ $('time').textContent=(tick/10).toFixed(1)+' s';$('slider').value=i;
+ const {c,w,h,line}=surface('flight'),s=val('scene'),scale=Math.min(w/4.8,h/4.5)*(s==='lsy'?1:1.13);
+ const cs=Math.cos(theta),sn=Math.sin(theta);
+ function project([x,y,z]){return [w/2+scale*(x*cs-y*sn),h/2-scale*((x*sn+y*cs)*Math.sin(tilt)+(z-.65)*Math.cos(tilt))]}
+ for(let j=-3;j<=3;j++){
+    line([project([-1.5,j/2,0]),project([1.5,j/2,0])],'#dee6ea');
+    line([project([j/2,-1.5,0]),project([j/2,1.5,0])],'#dee6ea');
+ }
+ for(const [x,y,z,a,dx,dy,dz] of data.obs[s]){
+    const corners=dy?[[-1,-1],[1,-1],[1,1],[-1,1]]:Array.from({length:14},(_,j)=>[Math.cos(j*Math.PI/7),Math.sin(j*Math.PI/7)]);
+    let layers=[-1,1].map(u=>corners.map(([v,b])=>project([x+(v*dx*Math.cos(a)-b*(dy||dx)*Math.sin(a))/2,y+(v*dx*Math.sin(a)+b*(dy||dx)*Math.cos(a))/2,z+u*dz/2])));
+    for(let k=0;k<corners.length;k++){
+     let m=(k+1)%corners.length,poly=[layers[0][k],layers[0][m],layers[1][m],layers[1][k],layers[0][k]];
+     line(poly,dy?'#5484a880':'#bb925780',.7);c.fillStyle=dy?'#84b8da33':'#daac692c';c.fill()
+    }
+ }
+ const pt=p=>project(p.map(v=>v/1000));
+ line(ref.map(pt),'#394f69',1.6,[4,4]);line(r.x.map(pt),col+'55',2);line(r.x.slice(0,i+1).map(pt),col,2.6);
+ const [x,y]=pt(r.x[i]);c.beginPath();c.arc(x,y,6,0,7);c.fillStyle=col;c.fill();c.strokeStyle='white';c.lineWidth=2;c.stroke();
+ const e=surface('error'),Y=Math.max(2,Math.ceil(Math.max(...modes.map(m=>Math.max(...runs[m].e)))/2)*2);
+ const X=j=>30+(e.w-45)*j/(ref.length-1),py=v=>e.h-26-(e.h-45)*v/Y;
+ e.c.font='11px system-ui';e.c.fillStyle='#506375';
+ for(let k=0;k<=4;k++){
+   let v=k*Y/4;e.line([[30,py(v)],[e.w-15,py(v)]],'#dee6ea');e.c.fillText(v,2,py(v)+4);
+   let j=(ref.length-1)*k/4;e.c.fillText((j/10).toFixed(1)+'s',X(j)-14,e.h-5)
+ }
+ for(const m of modes)e.line(runs[m].e.map((v,k)=>[X(k),py(v)]),colors[m],tag===m?2.4:1.2);
+ e.line([[X(i),py(0)],[X(i),py(Y)]],'#213a50',1,[3,4])
+}
+function refresh(){
+ const k=val('scene');ref=data.ref[k];runs={};
+ $('slider').max=ref.length-1;tick=Math.min(tick,ref.length-1);
+ $('legend').textContent=val('mode')+' · '+(val('scene')==='lsy'?'1 → 2 → 3 → 4 → 2':'高门 → 低门');
+ const clock=data.runs[k+'_'+val('seed')+'_PID'].clock;
+ $('scope').textContent=clock==='sim'?'仿真时钟组':'代理同步组';
+ $('compare').replaceChildren();
+ for(const m of modes){
+   const g=['gates','lsy','all'].map(scene=>data.stats.find(v=>v.controller===m&&v.scene===scene&&v.clock===clock));
+   let tr=document.createElement('tr');tr.innerHTML='<td style="color:'+colors[m]+'">● '+m+'</td>'+g.map(v=>'<td>'+v.mean_p95_cm.toFixed(2)+'</td>').join('')+'<td>'+g[2].passed+' / '+g[2].n+'</td>';
+   tr.onclick=()=>{$('mode').value=m;refresh()};$('compare').append(tr)
+ }
+ $('rows').replaceChildren();
+ for(const m of modes){
+  let key=[k,val('seed'),m].join('_'),r=runs[m]=data.runs[key],tr=document.createElement('tr');
+  if(val('mode')===m)tr.className='sel';
+  const why=r.why;
+  tr.innerHTML='<td style="color:'+colors[m]+'">● '+m+'</td>'+r.scores.map(v=>'<td>'+v.toFixed(2)+'</td>').join('')+'<td style="color:'+(why?'#ad411d':'#007867')+'">'+(why||'通过')+'</td>';
+  tr.onclick=()=>{$('mode').value=m;refresh()};$('rows').append(tr)
+ }
+ draw()
+}
+function frame(now){
+ if(!playing)return;
+ tick=Math.min(ref.length-1,tick+(now-last)*rate/100);last=now;draw();
+ if(tick>=ref.length-1){playing=false;$('play').textContent='播放'}else requestAnimationFrame(frame)
+}
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'暂停':'播放';if(playing){if(tick>=ref.length-1)tick=0;last=performance.now();requestAnimationFrame(frame)}};
+$('speed').onclick=()=>{rate=rate===4?1:rate*2;$('speed').textContent=rate+'×'};
+$('slider').oninput=()=>{tick=+val('slider');draw()};
+$('error').onclick=e=>{tick=Math.max(0,Math.min(1,(e.offsetX-30)/($('error').clientWidth-45)))*(ref.length-1);draw()};
+$('topview').onclick=()=>{theta=0;tilt=Math.PI/2;draw()};$('reset').onclick=()=>{theta=-.56;tilt=.65;draw()};
+$('flight').onpointerdown=e=>$('flight').setPointerCapture(e.pointerId);
+$('flight').onpointermove=e=>{if($('flight').hasPointerCapture(e.pointerId)){theta+=e.movementX*.012;tilt=Math.min(1.57,Math.max(.05,tilt+e.movementY*.01));draw()}};
+for(const s of document.querySelectorAll('select'))s.onchange=refresh;
+$('seed').value=data.count;window.onresize=draw;refresh()
+</script></html>

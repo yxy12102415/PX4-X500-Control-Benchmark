@@ -1,0 +1,99 @@
+{
+  "scene": "lsy",
+  "method": "NMPC",
+  "finished": true,
+  "events": [
+    [
+      -1,
+      "start lsy NMPC"
+    ],
+    [
+      9.608,
+      "home [-0.03962333 -0.00097327 -0.01175453]"
+    ],
+    [
+      9.608,
+      "ack 211 result 0"
+    ],
+    [
+      11.62,
+      "command 176"
+    ],
+    [
+      11.62,
+      "ack 176 result 0"
+    ],
+    [
+      12.64,
+      "command 400"
+    ],
+    [
+      12.64,
+      "ack 400 result 0"
+    ],
+    [
+      12.66,
+      "armed + offboard"
+    ],
+    [
+      20.68,
+      "attitude control"
+    ],
+    [
+      25.68,
+      "track 249 est_err 0.05"
+    ],
+    [
+      30.94,
+      "track 512 est_err 0.017"
+    ],
+    [
+      36.02,
+      "track 766 est_err 0.024"
+    ],
+    [
+      41.1,
+      "track 1020 est_err 0.042"
+    ],
+    [
+      46.116,
+      "track 1271 est_err 0.06"
+    ],
+    [
+      51.132,
+      "track 1522 est_err 0.023"
+    ],
+    [
+      56.132,
+      "track 1772 est_err 0.034"
+    ],
+    [
+      61.148,
+      "track 2022 est_err 0.003"
+    ],
+    [
+      66.148,
+      "track 2272 est_err 0.096"
+    ],
+    [
+      67.028,
+      "command 21"
+    ],
+    [
+      67.028,
+      "landing requested"
+    ],
+    [
+      67.028,
+      "ack 21 result 0"
+    ],
+    [
+      79.256,
+      "command 21"
+    ],
+    [
+      79.256,
+      "landed and disarmed"
+    ]
+  ]
+}

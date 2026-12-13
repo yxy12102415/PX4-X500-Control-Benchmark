@@ -1,0 +1,9 @@
+group,scene,controller,verified,mode_ok,request_ok,health_ok,active_motors,disarmed,motor_min,motor_max,flags_samples,sync_resets,dropouts,sha256
+runB,gates,GP-NMPC,True,True,True,True,True,True,0.68863344,0.77366894,39,0,0,ffe8ff4b80e067aae86b87c0b11db3fc169b4028c05e098f0041fa1552f9c4d2
+runB,gates,INDI,True,True,True,True,True,True,0.6931966,0.76540565,40,0,0,82516591923a36934d7b1528d7287e7afd0569d8f9c553fd7514211b33e15302
+runB,gates,NMPC,True,True,True,True,True,True,0.68606144,0.7688812,40,0,0,a2ec142aa71e616780570c488a8717e8c960a1a8c74e7fd3c9bb105845ecc49c
+runB,gates,PID,True,True,True,True,True,True,0.6966701,0.7560341,40,0,0,f6d02dfafc7d2d2a3fe16caf7516fbe17e2d17ab2cf7b89e503a7eed4582fe2c
+runB,lsy,GP-NMPC,True,True,True,True,True,True,0.6519374,0.78196436,90,0,0,162a594a2fc635851b32a40ee19c0ce82fbd74e94911a14aaf6b979211a33dd4
+runB,lsy,INDI,True,True,True,True,True,True,0.6822943,0.776762,90,0,0,f52eaeec2960b4f1a619ab5450c4c99d1f73d6dcc47ddd9f7362f0a4c72e2492
+runB,lsy,NMPC,True,True,True,True,True,True,0.6761342,0.7810317,90,0,0,a8b5f84209bea57efcd929147a2c34af0c22b29af1e52fee04b99e6379ceaa17
+runB,lsy,PID,True,True,True,True,True,True,0.6865063,0.7821702,90,0,0,44fb1e8c1dc4987f2da6db338c80fbc2d38bbc49fd545dea0ecb05752a3fc07b

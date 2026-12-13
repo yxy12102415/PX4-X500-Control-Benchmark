@@ -1,0 +1,75 @@
+{
+  "scene": "gates",
+  "method": "PID",
+  "finished": true,
+  "events": [
+    [
+      -1,
+      "start gates PID"
+    ],
+    [
+      9.64,
+      "ack 211 result 0"
+    ],
+    [
+      9.64,
+      "home [ 0.01857218 -0.04393233  0.02482402]"
+    ],
+    [
+      11.66,
+      "command 176"
+    ],
+    [
+      11.66,
+      "ack 176 result 0"
+    ],
+    [
+      12.68,
+      "command 400"
+    ],
+    [
+      12.68,
+      "ack 400 result 0"
+    ],
+    [
+      12.7,
+      "armed + offboard"
+    ],
+    [
+      20.72,
+      "attitude control"
+    ],
+    [
+      25.752,
+      "track 251 est_err 0.049"
+    ],
+    [
+      30.768,
+      "track 501 est_err 0.016"
+    ],
+    [
+      35.784,
+      "track 752 est_err 0.037"
+    ],
+    [
+      40.8,
+      "track 1003 est_err 0.024"
+    ],
+    [
+      41.44,
+      "command 21"
+    ],
+    [
+      41.44,
+      "landing requested"
+    ],
+    [
+      41.44,
+      "ack 21 result 0"
+    ],
+    [
+      49.212,
+      "landed and disarmed"
+    ]
+  ]
+}

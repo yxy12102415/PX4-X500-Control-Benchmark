@@ -1,0 +1,5 @@
+group,scene,controller,verified,mode_ok,request_ok,health_ok,active_motors,disarmed,motor_min,motor_max,flags_samples,sync_resets,dropouts,sha256
+course,lsy,GP-NMPC,True,True,True,True,True,True,0.61252284,0.84715116,90,2,0,742f9f7d4db4675a70858f7e94f9e6b6ce3c32201195ad2c7e9f1ab7ac58d9a7
+course,lsy,INDI,True,True,True,True,True,True,0.6949849,0.7797507,90,2,0,2865c7bc7ab17148a2b75d1f34ffa193b99fa65e2a7a875ec8af6a609dc94ae6
+course,lsy,NMPC,True,True,True,True,True,True,0.67620784,0.79838216,90,2,0,fc36230af7cea33708faf7746d294acd95a358bb3b6212c7b1c7578ff8157b12
+course,lsy,PID,True,True,True,True,True,True,0.68148965,0.7792288,90,2,0,bea9ecd96a6c39ca48da03bf6ed92a99c26289fcf0aaa3985481a246f1235cdc

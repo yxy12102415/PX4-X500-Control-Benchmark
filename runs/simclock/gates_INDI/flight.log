@@ -1,0 +1,17 @@
+-1 start gates INDI clock=1
+4.672 ack 211 result 0
+7.016 home [-0.02434249 -0.03684272  0.01057521]
+9.032 command 176
+9.032 ack 176 result 0
+10.048 command 400
+10.048 ack 400 result 0
+10.068 armed + offboard
+18.08 attitude control
+23.096 track 250 est_err 0.043
+28.116 track 501 est_err 0.026
+33.132 track 752 est_err 0.029
+38.148 track 1002 est_err 0.031
+38.808 command 21
+38.808 landing requested
+38.808 ack 21 result 0
+46.588 landed and disarmed

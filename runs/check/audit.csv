@@ -1,0 +1,5 @@
+group,scene,controller,verified,mode_ok,request_ok,health_ok,active_motors,disarmed,motor_min,motor_max,flags_samples,sync_resets,dropouts,sha256
+check,gates,GP-NMPC,True,True,True,True,True,True,0.683603,0.7708553,39,1,0,4a95f28cb8774d574daa7d214af9edfa70c48bfd9311b1a89e2ffe36c80343a2
+check,gates,INDI,True,True,True,True,True,True,0.68974,0.76004034,39,1,0,71bc9d5c11772e0849be2058f14e5e5be70de35878b9c14f40d12d2504fadc5a
+check,gates,NMPC,True,True,True,True,True,True,0.6761413,0.7642205,40,1,0,e5b13ee42e9e06026a25b0cb8fc9775210478480c1d8ba3c21755fd8c37a959f
+check,gates,PID,True,True,True,True,True,True,0.69435364,0.7595183,40,1,0,926b6730ed8c8e0c4b41f0a22fe6983254fc6ee2388f5d2a1d6227e3459ee906
